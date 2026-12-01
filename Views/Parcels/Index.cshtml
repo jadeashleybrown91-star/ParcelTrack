@@ -1,0 +1,41 @@
+@model IEnumerable<ParcelTrack.Models.Parcel>
+
+@{
+    ViewData["Title"] = "Parcels";
+}
+
+<h1>Parcels</h1>
+<p>5 parcels</p>
+<p>Parcels on their way to our branches across Jamaica.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tracking code</th>
+            <th>Recipient</th>
+            <th>Weight (kg)</th>
+            <th>Delivery Fee</th>
+            <th>Status</th>
+            <th>Branch</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.TrackingCode)</td>
+                <td>@Html.DisplayFor(modelItem => item.Recipient)</td>
+                <td>@Html.DisplayFor(modelItem => item.WeightKg)</td>
+                <td>$@Html.DisplayFor(modelItem => item.DeliveryFee)</td>
+                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>@(item.Branch != null ? item.Branch.Name : " ")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
